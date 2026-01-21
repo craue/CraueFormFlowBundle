@@ -16,8 +16,8 @@ jobs:
     env:
       SYMFONY_REQUIRE: ${{ matrix.symfony }}
       SYMFONY_DEPRECATIONS_HELPER: ${{ matrix.symfony-deprecations }}
-      DB_DSN_MYSQL: mysql://test:test@127.0.0.1/craue_form_flow_tests
-      DB_DSN_POSTGRESQL: pgsql://test:test@127.0.0.1/craue_form_flow_tests
+      DB_DSN_MYSQL: mysql://test:test@127.0.0.1/craue_form_flow_tests?serverVersion=8.0.44
+      DB_DSN_POSTGRESQL: pgsql://test:test@127.0.0.1/craue_form_flow_tests?serverVersion=18.1
       DB_DSN_SQLITE: sqlite:///sqlite.db
 
     strategy:
@@ -25,21 +25,11 @@ jobs:
       matrix:
         include:
           -
-            php: '7.3'
-            dependencies: lowest
-            symfony-deprecations: max[indirect]=5
-          -
             php: '8.4'
             dependencies: highest
           -
-            php: '7.4'
-            symfony: '5.4.*'
-          -
-            php: '8.0'
-            symfony: '5.4.*'
-          -
             php: '8.1'
-            symfony: '5.4.*'
+            symfony: '6.4.*'
           -
             php: '8.2'
             symfony: '6.4.*'
@@ -47,17 +37,15 @@ jobs:
             php: '8.3'
             symfony: '6.4.*'
           -
-            php: '8.2'
-            symfony: '7.2.*'
-          -
             php: '8.4'
             symfony: '7.4.*'
-            stability: dev
-            allow-failure: true
+          -
+            php: '8.4'
+            symfony: '8.0.*'
 
     services:
       mysql:
-        image: mysql:${{ (matrix.php == '7.3' && '5.7') || '8.0' }}
+        image: mysql:8.0.44
         env:
           MYSQL_USER: test
           MYSQL_PASSWORD: test
@@ -72,7 +60,7 @@ jobs:
           - 3306:3306
 
       postgres:
-        image: postgres
+        image: postgres:18.1
         env:
           POSTGRES_USER: test
           POSTGRES_PASSWORD: test
